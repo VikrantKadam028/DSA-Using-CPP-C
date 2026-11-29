@@ -15,19 +15,23 @@ public:
         if (root == nullptr)
             return;
 
+        //CASE 1 : Hum apne aap ke bhi boss he.
         if (root == p || root == q) {
             ans = root;
             return;
         }
 
+        //CASE 2 : P < R and Q < R then ans is in left.
         if (p->val < root->val && q->val < root->val) {
             func(root->left, p, q);
         }
 
+        //CASE 3 : P > R and Q > R then ans is in right.
         else if (p->val > root->val && q->val > root->val) {
             func(root->right, p, q);
         }
 
+        //CASE 4 : P < R and Q > R, then root splits them, so ans = root.
         else if (p->val < root->val && q->val > root->val) {
             ans = root;
         }
