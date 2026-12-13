@@ -36,32 +36,31 @@ public:
 
          return score > 0 ? 1 : 0;
     }
-    bool solve(vector<vector<char>>& board, int idx,
-               vector<vector<char>>& result, int n, int currCol, int currRow) {
+    bool solve(vector<vector<char>>& board, int idx, int n, int currCol, int currRow) {
 
         if (currRow == n)
             return true;
 
         if (currCol == n) {
-            return solve(board, 0, result, n, 0, currRow + 1);
+            return solve(board, 0, n, 0, currRow + 1);
         }
 
         if (board[currRow][currCol] != '.') {
-            return solve(board, 0, result, n, currCol + 1, currRow);
+            return solve(board, 0, n, currCol + 1, currRow);
         }
 
         if (idx == nums.size())
             return false;
 
         // Don't take current number
-        if (solve(board, idx + 1, result, n, currCol, currRow))
+        if (solve(board, idx + 1, n, currCol, currRow))
             return true;
 
         // Try current number
         char val = board[currRow][currCol];
         board[currRow][currCol] = nums[idx] + '0';
         if (heuristic(board, n, currRow, currCol) == 0) {
-            if (solve(board, 0, result, n, currCol + 1, currRow))
+            if (solve(board, 0, n, currCol + 1, currRow))
                 return true;
         }
 
@@ -71,7 +70,7 @@ public:
     }
 
     void solveSudoku(vector<vector<char>>& board) {
-        vector<vector<char>> result;
-        solve(board, 0, result, board.size(), 0, 0);
+       
+        solve(board, 0, board.size(), 0, 0);
     }
 };
