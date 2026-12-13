@@ -55,6 +55,7 @@ public:
     void solve(vector<vector<int>>& matrix, vector<vector<string>>& ans,
                int ColPos, int currRow, int n) {
 
+        //when we filled each col with one queen and score is 0, we got the solution.
         if (ColPos == n && heuristic(matrix, n, QueensPos) == 0) {
             vector<string> board;
 
