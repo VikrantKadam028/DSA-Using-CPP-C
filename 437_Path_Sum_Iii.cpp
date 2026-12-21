@@ -11,6 +11,7 @@
  * };
  */
 
+// - O(n) and its is kind of similar to sum of subarraya equalto k.
 class Solution {
     unordered_map<long long, int> mpp;
     int cnt = 0;
