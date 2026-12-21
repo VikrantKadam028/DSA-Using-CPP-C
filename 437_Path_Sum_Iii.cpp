@@ -10,6 +10,45 @@
  * right(right) {}
  * };
  */
+
+class Solution {
+    unordered_map<long long, int> mpp;
+    int cnt = 0;
+
+public:
+    void func(TreeNode* root, int targetSum, long long sum) {
+        if (root == nullptr)
+            return;
+
+        sum += root->val;
+
+        long long rem = sum - targetSum;
+        if (mpp.find(rem) != mpp.end()) {
+            cnt += mpp[rem];
+        }
+        mpp[sum] += 1;
+
+        func(root->left, targetSum, sum);
+        func(root->right, targetSum, sum);
+
+        mpp[sum]-=1;
+        return;
+    }
+    int pathSum(TreeNode* root, int targetSum) {
+        if (root == nullptr)
+            return 0;
+        mpp[0] = 1;
+
+        long long sum = 0;
+        func(root, targetSum, sum);
+
+        return cnt;
+    }
+};
+
+/*
+- (n^2)
+
 class Solution {
     int cnt = 0;
 
@@ -30,7 +69,7 @@ public:
 
         sum += root->val;
 
-        if(sum == targetSum){
+        if (sum == targetSum) {
             cnt++;
         }
 
@@ -54,3 +93,4 @@ public:
         return cnt;
     }
 };
+*/
