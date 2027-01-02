@@ -93,11 +93,6 @@ public:
                 }
             }
         }
-
-        // if (nums.find('0') != string::npos) {
-        //     mini = min(mini, n - 1);
-        // }
-
         return mini;
     }
 };
